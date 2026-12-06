@@ -1,0 +1,115 @@
+/* CIRCOLO — small theme on top of Bootstrap 5.3.
+   Palette: mustard + brick red + paper cream. Fonts: Instrument Serif + Inter. */
+
+:root {
+  --c-mustard: #E8B33C;
+  --c-red:     #C0392B;
+  --c-brick:   #8E150C;
+  --c-cream:   #F7F1E1;
+  --c-ink:     #1A1410;
+
+  --bs-body-font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --bs-body-color: var(--c-ink);
+  --bs-body-bg: var(--c-cream);
+  --bs-link-color: var(--c-red);
+  --bs-link-hover-color: var(--c-brick);
+  --bs-border-color: var(--c-ink);
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+
+/* Serif headings */
+h1, h2, h3, h4, .brand-name {
+  font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
+  font-weight: 400;
+}
+h2 { font-size: clamp(2.1rem, 7vw, 3.5rem); line-height: 1.05; }
+
+/* Small all-caps label above headings */
+.eyebrow {
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--c-red);
+}
+
+/* Section colours */
+.bg-mustard { background-color: var(--c-mustard); }
+.bg-brick   { background-color: var(--c-brick); color: var(--c-cream); }
+.bg-brick .eyebrow { color: var(--c-mustard); }
+
+/* Brand + navbar */
+.brand-name { font-size: 1.85rem; color: var(--c-brick); }
+.brand-logo { height: 44px; width: auto; }
+.nav-link { font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+
+/* Buttons in the brand colours */
+.btn-primary {
+  --bs-btn-bg: var(--c-red);
+  --bs-btn-border-color: var(--c-red);
+  --bs-btn-hover-bg: var(--c-brick);
+  --bs-btn-hover-border-color: var(--c-brick);
+  --bs-btn-active-bg: var(--c-brick);
+  --bs-btn-active-border-color: var(--c-brick);
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--c-red);
+  --bs-btn-border-color: var(--c-red);
+  --bs-btn-hover-bg: var(--c-red);
+  --bs-btn-hover-border-color: var(--c-red);
+  --bs-btn-active-bg: var(--c-brick);
+  --bs-btn-active-border-color: var(--c-brick);
+}
+
+/* Mobile-first spacing: compact on phones, roomier from tablet up */
+.section { padding-block: 3rem; }
+@media (min-width: 768px) { .section { padding-block: 5rem; } }
+
+/* Photos */
+.story-photo { max-width: 22rem; width: 100%; }
+@media (min-width: 992px) { .story-photo { max-width: 100%; } }
+.card-photo { height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.tile-wide { --bs-aspect-ratio: 66.66%; }           /* 3:2 on phones */
+@media (min-width: 768px) { .tile-wide { --bs-aspect-ratio: 49%; } } /* matches the two square tiles beside it */
+
+/* Carousel: shorter 2:1 crop at every screen size (the artwork is 16:9) */
+#circoloCarousel .carousel-item img { aspect-ratio: 2 / 1; object-fit: cover; }
+
+/* Carousel controls and indicators in burgundy */
+#circoloCarousel .carousel-control-prev-icon,
+#circoloCarousel .carousel-control-next-icon {
+  background-color: var(--c-brick);
+  border-radius: 50%;
+  background-size: 45%;
+  width: 2.5rem;
+  height: 2.5rem;
+}
+#circoloCarousel .carousel-control-prev,
+#circoloCarousel .carousel-control-next { opacity: .9; }
+#circoloCarousel .carousel-indicators [data-bs-target] {
+  background-color: var(--c-brick);
+  width: 10px;
+  height: 10px;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--c-cream);   /* cream ring keeps the dots visible on the dark drink */
+  margin-inline: 6px;
+}
+
+/* FAQ questions: the serif face looks small at 1rem, so size them up to match the answers */
+#faqAccordion .accordion-button { font-size: 1.3rem; }
+
+/* FAQ open state: burgundy instead of Bootstrap's default blue */
+#faqAccordion {
+  --bs-accordion-active-bg: var(--c-cream);
+  --bs-accordion-active-color: var(--c-brick);
+  --bs-accordion-btn-focus-border-color: var(--c-brick);
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 .25rem rgba(142, 21, 12, .25);
+  --bs-accordion-btn-active-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%238E150C'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+}
+
+/* Cards, gallery and map: same dark outline everywhere */
+.card, .frame { border: 2px solid var(--c-ink); }
+.price { font-family: "Instrument Serif", Georgia, serif; font-size: 1.5rem; color: var(--c-red); }
+.stars { color: #D29A22; letter-spacing: .15em; }

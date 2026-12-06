@@ -8,5 +8,5 @@ Images were created in Canva or sourced from Unsplash (free to use). Unsplash ph
 - Tabitha Turner
 - Fiona McNeill
 
-The YouTube video is from a personal project.
+The YouTube video is a personal project.
 Load time tested in Chrome DevTools (cache disabled, Fast 4G): about 1.03 s.

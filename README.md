@@ -9,3 +9,4 @@ Images were created in Canva or sourced from Unsplash (free to use). Unsplash ph
 - Fiona McNeill
 
 The YouTube video is from a personal project.
+Load time tested in Chrome DevTools (cache disabled, Fast 4G): about 1.03 s.
